@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/db/migrations/20260415105437_added_authors_table.sql" value="c9a074d9-14b9-4c3a-b227-417db032fdfc" />
+  </component>
+</project>

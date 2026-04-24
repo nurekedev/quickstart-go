@@ -1,0 +1,23 @@
+-- +goose Up
+CREATE TABLE IF NOT EXISTS authors (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE books
+ADD COLUMN author_id INT;
+
+ALTER TABLE books
+ADD CONSTRAINT fk_books_author
+FOREIGN KEY (author_id) REFERENCES authors(id)
+ON DELETE SET NULL;
+
+-- +goose Down
+ALTER TABLE books
+DROP CONSTRAINT IF EXISTS fk_books_author;
+
+ALTER TABLE books
+DROP COLUMN IF EXISTS author_id;
+
+DROP TABLE IF EXISTS authors;
